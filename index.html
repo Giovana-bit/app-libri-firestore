@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>WEB APP LIBRI - FIREBASE: FIRESTORE</title>
+
+        <link rel="stylesheet" href="styles.css">
+
+    </head>
+
+    <body>
+
+        <h1>WEB APP LIBRI - FIREBASE: FIRESTORE</h1>
+
+        <div class="content">
+
+            <form id="add-book-form">
+
+                <input type="text" name="titulo" id="titulo" placeholder="Digite o titulo do livro aqui">
+                <input type="text" name="autor" id="autor" placeholder="Digite o nome do aqui">
+
+                <button>CADASTRAR</button>
+
+            </form>
+
+        </div>
+        
+    </body>
+
+    <!-- IMPORT DO SDK DO FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/5.0.3/firebase-app.js"></script>
+
+    <!-- IMPORT DO SDK DO FIRESTORE -->
+    <script src="https://www.gstatic.com/firebasejs/5.0.3/firebase-firestore.js"></script>
+
+    <script>
+
+        /* DADOS DE CREDENCIAS DE ACESSO AO FIREBASE */
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCEC5ube4FcM5pENZPtz-QEYzAHzEjO6M4",
+            authDomain: "app-libri-giovana.firebaseapp.com",
+            projectId: "app-libri-giovana",
+            storageBucket: "app-libri-giovana.firebasestorage.app",
+            messagingSenderId: "553178655191",
+            appId: "1:553178655191:web:fabb5322d50bcc6a69c392",
+            measurementId: "G-K59VSJKCVN"
+        };
+        
+        /* Inicializa o firebase da aplicação front-end */
+        firebase.initializeApp(firebaseConfig);
+
+        /* Inicializa a conexão com o firestore na aplicação front-end */
+        const db = firebase.firestore();
+
+        /* Teste de conexão com o firestore */
+        console.log('Teste de conexão com o Firestore:');
+        console.log(db);
+
+    </script>
+
+    <script src="app.js"></script>
+
+</html>
