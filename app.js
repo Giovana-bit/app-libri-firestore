@@ -1,19 +1,15 @@
-/*
-    ########## LISTAGEM DE LIVROS E AUTORES ##########
-*/
-
 /* CAPTURA O ELEMENTO HTML DE LISTA ul QUE VAI LISTAR OS LIVROS */
 const livroList = document.querySelector('#book-list');
 
 /* FUNÇÃO QUE VAI RENDERIZAR OS LIVROS DENTRO DO ELEMENTO HTML DE LISTA ul */
 function renderBook(doc) {
-    
+
     //CRIAÇÃO DOS ELEMENTOS HTML:
     let li = document.createElement('li');
     let titulo = document.createElement('span');
     let autor = document.createElement('span');
     let excluir = document.createElement('div');
-    
+
     //CRIA UM ELEMENTO DE TEXTO "X" PARA AÇÃO DE EXCLUSÃO DE LIVROS
     excluir.textContent = 'X';
 
@@ -39,7 +35,7 @@ function renderBook(doc) {
 
         let id = event.target.parentElement.getAttribute('data-id');
         //alert(id);
-        db.collection('libri-books').doc(id).delete()
+        db.collection('app-libri').doc(id).delete()
             .then(()=>{window.location.reload()})
 
     });
@@ -57,28 +53,3 @@ db.collection('libri-books')
             });
         }
     );
-
-/*
-    ########## INSERÇÃO DE LIVROS E AUTORES ##########
-*/
-
-/* CAPTURA O ELEMENTO HTML DE FORMULÁRIO */
-const form = document.querySelector('#add-book-form');
-
-/* 
-CAPTURA OS DADOS DOS CAMPOS DO FOMULÁRIO PELO EVENTO SUBMIT PARA CADASTRO NO FIRESTORE 
-*/
-form.addEventListener('submit', (event)=>{
-    
-    event.preventDefault();
-
-    db.collection('libri-books').add({
-        autor: form.autor.value,
-        titulo: form.titulo.value
-    }).then(()=>{
-        form.autor.value = '';
-        form.titulo.value = '';
-        window.location.reload();
-    });
-
-});

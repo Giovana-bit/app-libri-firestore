@@ -26,6 +26,8 @@
                 <button>CADASTRAR</button>
 
             </form>
+            
+            <ul id="book-list"></ul>
 
         </div>
         
@@ -40,7 +42,6 @@
     <script>
 
         /* DADOS DE CREDENCIAS DE ACESSO AO FIREBASE */
-
         const firebaseConfig = {
             apiKey: "AIzaSyCEC5ube4FcM5pENZPtz-QEYzAHzEjO6M4",
             authDomain: "app-libri-giovana.firebaseapp.com",
@@ -50,16 +51,17 @@
             appId: "1:553178655191:web:fabb5322d50bcc6a69c392",
             measurementId: "G-K59VSJKCVN"
         };
-        
-        /* Inicializa o firebase da aplicação front-end */
+
+        /* INICIALIZA O FIREBASE NA APLICAÇÃO FRONTEND: */
         firebase.initializeApp(firebaseConfig);
 
-        /* Inicializa a conexão com o firestore na aplicação front-end */
+        /* INICIALIZA A CONEXÃO COM O FIRESTORE NA APLICAÇÃO FRONTEND: */
         const db = firebase.firestore();
 
-        /* Teste de conexão com o firestore */
-        console.log('Teste de conexão com o Firestore:');
+        /* TESTE DE CONEXÃO COM O FIRESTORE: */
+        console.log('TESTE DE CONEXÃO COM O FIRESTORE:');
         console.log(db);
+
 
     </script>
 
